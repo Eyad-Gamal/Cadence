@@ -1,0 +1,45 @@
+# ==============================================================================
+# Cadence — Hardened Linux systemd Service Unit
+# Install to /etc/systemd/system/cadence.service, update User & WorkingDirectory,
+# then run:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now cadence
+# ==============================================================================
+
+[Unit]
+Description=Cadence — Encrypted Spatial Video & Collaboration Studio
+Documentation=file:///opt/cadence/deploy/DEPLOYMENT_GUIDE.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cadence
+Group=cadence
+WorkingDirectory=/opt/cadence
+EnvironmentFile=/opt/cadence/.env.production
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/cadence/server/src/index.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+# Sandboxing & privilege hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ReadWritePaths=/opt/cadence/server/data /opt/cadence/server/uploads
+
+# File descriptor headroom for concurrent Socket.io peers
+LimitNOFILE=65536
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cadence
+
+[Install]
+WantedBy=multi-user.target

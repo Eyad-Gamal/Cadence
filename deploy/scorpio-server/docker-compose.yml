@@ -1,0 +1,49 @@
+# ==============================================================================
+# Cadence — scorpio-server Production Compose (/srv/apps/cadence/docker-compose.yml)
+#
+# Security posture:
+# - Binds ONLY to 127.0.0.1:4000 (prevents Docker iptables UFW bypass)
+# - Joins existing external `proxy` Docker network so Caddy proxies via `cadence:4000`
+# - Non-root `node` container user (UID 1000) with persistent ./data & ./uploads
+# ==============================================================================
+
+services:
+  cadence:
+    container_name: cadence
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.5
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      TRUST_PROXY: 1
+      DB_PATH: /app/server/data/cadence.db
+      UPLOAD_DIR: /app/server/uploads
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./data:/app/server/data
+      - ./uploads:/app/server/uploads
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

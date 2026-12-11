@@ -1,0 +1,32 @@
+# ==============================================================================
+# Cadence — Production Caddy Reverse Proxy (Automatic Let's Encrypt HTTPS)
+# Caddy automatically provisions and renews TLS certificates so WebRTC
+# getUserMedia / getDisplayMedia work securely across all browsers.
+# ==============================================================================
+
+{
+	email {$CADDY_EMAIL}
+}
+
+{$CADDY_DOMAIN} {
+	encode zstd gzip
+
+	# Strict Transport Security & transport-layer hardening
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		-Server
+	}
+
+	# Match server's 10MB file upload limit with small multipart overhead headroom
+	request_body {
+		max_size 12MB
+	}
+
+	# Reverse proxy HTTP + Socket.io WebSocket upgrades to Cadence
+	reverse_proxy cadence:4000 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

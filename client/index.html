@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadence — Encrypted Spatial Video Studio & Real-Time Collaboration</title>
+    <meta
+      name="description"
+      content="Host 1080p peer-to-peer WebRTC video rooms with simultaneous camera and screen sharing, a 3600×2400 pan-and-zoom collaborative whiteboard, AES-256-GCM end-to-end encrypted chat, and host moderation controls."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F6F3EC" />
+    <meta name="author" content="Cadence Studio" />
+    <link rel="canonical" href="https://cadence.studio/" />
+
+    <!-- Icons & Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Cadence" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Cadence — Encrypted Spatial Video Studio & Real-Time Collaboration"
+    />
+    <meta
+      property="og:description"
+      content="1080p HD WebRTC video conferencing paired with simultaneous camera and screen sharing, a 3600×2400 collaborative whiteboard, AES-256-GCM encrypted messaging, and verified room file sharing."
+    />
+    <meta property="og:url" content="https://cadence.studio/" />
+    <meta property="og:image" content="https://cadence.studio/og-preview.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cadence Encrypted Spatial Video Studio — Real-Time 1080p Video, Whiteboard, and E2EE Collaboration"
+    />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Cadence — Encrypted Spatial Video Studio & Real-Time Collaboration"
+    />
+    <meta
+      name="twitter:description"
+      content="1080p peer-to-peer WebRTC video rooms with simultaneous camera and screen sharing, a pan-and-zoom collaborative whiteboard, and AES-256-GCM end-to-end encrypted chat."
+    />
+    <meta name="twitter:image" content="https://cadence.studio/og-preview.svg" />
+
+    <!-- Typography: Fraunces, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://cadence.studio/#organization",
+            "name": "Cadence",
+            "url": "https://cadence.studio/",
+            "logo": "https://cadence.studio/favicon.svg",
+            "description": "Independent software studio building tactile, encrypted real-time video and collaborative workspace tools."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://cadence.studio/#software",
+            "name": "Cadence",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "Web Browser (Chrome, Firefox, Safari, Edge)",
+            "url": "https://cadence.studio/",
+            "publisher": {
+              "@id": "https://cadence.studio/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "1080p HD peer-to-peer WebRTC mesh video and audio conferencing",
+              "Simultaneous camera and 6 Mbps screen sharing with multi-feed stage switcher",
+              "3600x2400 pannable and zoomable collaborative whiteboard with host lock",
+              "Client-side Web Crypto AES-256-GCM end-to-end encrypted chat and encrypted-at-rest storage",
+              "Authenticated magic-byte verified file sharing up to 10 MB",
+              "Host waiting rooms, password-protected sessions, Mute All, Server Mute, and Server Camera Lock"
+            ],
+            "description": "Encrypted real-time video communication studio with 1080p WebRTC mesh calls, simultaneous camera and screen sharing, collaborative whiteboard, AES-256-GCM encryption, and verified file sharing."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://cadence.studio/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does Cadence protect video calls and chat messages?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Video and audio streams travel peer-to-peer over WebRTC using mandatory DTLS and SRTP encryption. Chat messages support client-side Web Crypto API AES-256-GCM end-to-end encryption using a derived room key and unique 12-byte initialization vectors, alongside AES-256-GCM authenticated encryption at rest on the server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do participants need to install desktop software to join a room?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No downloads or browser extensions are required. Every Cadence studio room runs directly in modern desktop and mobile browsers using native WebRTC, Canvas, and Web Crypto APIs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can hosts control who enters a studio room and manage participant mics or cameras?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Hosts can require a room password, enable a waiting room to admit or decline guests individually, lock or unlock the collaborative whiteboard in real time, mute all participants, apply persistent Server Mute or Server Camera Lock, and end the session for everyone."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are uploaded files checked and shared inside a meeting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every uploaded file is validated against an allowlist of MIME types and inspected by magic-byte signature verification up to 10 MB, stored with a randomized filename outside public directories, and served strictly to authenticated participants holding a valid room access token."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-paper text-ink antialiased selection:bg-terracotta/20 selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

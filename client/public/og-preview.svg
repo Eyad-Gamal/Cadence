@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F6F3EC"/>
+  <!-- Architectural grid -->
+  <g stroke="#DDD6C7" stroke-width="1">
+    <line x1="0" y1="90" x2="1200" y2="90"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="84" y1="0" x2="84" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="1116" y1="0" x2="1116" y2="630"/>
+  </g>
+  <!-- Top eyebrow -->
+  <rect x="84" y="36" width="12" height="12" rx="6" fill="#D14D28"/>
+  <text x="108" y="47" fill="#57534E" font-family="monospace" font-size="16" letter-spacing="2">CADENCE STUDIO · WEBRTC + E2EE</text>
+  <text x="920" y="47" fill="#57534E" font-family="monospace" font-size="16">AES-256-GCM · P2P</text>
+
+  <!-- Headline -->
+  <text x="84" y="210" fill="#1C1917" font-family="Georgia, serif" font-size="76" font-weight="600">Video rooms</text>
+  <text x="84" y="294" fill="#1C1917" font-family="Georgia, serif" font-size="76" font-weight="600">built like an</text>
+  <text x="84" y="378" fill="#D14D28" font-family="Georgia, serif" font-style="italic" font-size="76" font-weight="600">instrument.</text>
+
+  <text x="84" y="446" fill="#57534E" font-family="sans-serif" font-size="24">Direct WebRTC mesh calls, shared canvas whiteboard,</text>
+  <text x="84" y="480" fill="#57534E" font-family="sans-serif" font-size="24">and end-to-end encrypted studio sessions.</text>
+
+  <!-- Architectural 3D diorama illustration on right -->
+  <g transform="translate(768, 132)">
+    <rect x="24" y="24" width="290" height="340" rx="20" fill="#EFEAE0" stroke="#C9BFA9" stroke-width="2"/>
+    <rect x="0" y="0" width="290" height="220" rx="16" fill="#1C1917" stroke="#2C2723" stroke-width="2"/>
+    <circle cx="145" cy="110" r="64" stroke="#F6F3EC" stroke-opacity="0.22" stroke-width="2"/>
+    <circle cx="145" cy="110" r="42" stroke="#D14D28" stroke-width="4" stroke-dasharray="180 60"/>
+    <circle cx="145" cy="110" r="14" fill="#F6F3EC"/>
+    <circle cx="212" cy="74" r="8" fill="#3D6B59"/>
+    <circle cx="78" cy="144" r="7" fill="#C88A2B"/>
+    <line x1="145" y1="110" x2="212" y2="74" stroke="#F6F3EC" stroke-opacity="0.5" stroke-width="1.5"/>
+    <line x1="145" y1="110" x2="78" y2="144" stroke="#F6F3EC" stroke-opacity="0.5" stroke-width="1.5"/>
+    <rect x="24" y="248" width="124" height="84" rx="12" fill="#F6F3EC" stroke="#DDD6C7" stroke-width="1.5"/>
+    <rect x="40" y="268" width="60" height="8" rx="4" fill="#1C1917"/>
+    <rect x="40" y="286" width="92" height="6" rx="3" fill="#C9BFA9"/>
+    <rect x="40" y="302" width="70" height="6" rx="3" fill="#D14D28"/>
+    <rect x="164" y="248" width="124" height="84" rx="12" fill="#3D6B59"/>
+    <text x="184" y="285" fill="#F6F3EC" font-family="monospace" font-size="14">VERIFIED</text>
+    <text x="184" y="310" fill="#E1ECE7" font-family="monospace" font-size="18" font-weight="600">DTLS / SRTP</text>
+  </g>
+
+  <!-- Bottom strip -->
+  <text x="84" y="592" fill="#57534E" font-family="monospace" font-size="15">NO DOWNLOADS · ZERO TRACKERS · OPEN STUDIO ARCHITECTURE</text>
+</svg>

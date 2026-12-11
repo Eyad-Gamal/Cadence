@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Build outputs
+client/dist/
+dist/
+
+# Runtime data & user uploads (never commit!)
+server/data/
+server/uploads/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Logs & OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,55 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: cadence-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-cadence_root_change_me}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cadence}
+      MYSQL_USER: ${MYSQL_USER:-cadence_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-cadence_pass_change_me}
+    ports:
+      - "3306:3306"
+    volumes:
+      - cadence_mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-cadence_root_change_me}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  cadence-server:
+    image: node:24-alpine
+    container_name: cadence-server
+    working_dir: /app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:4000}
+      JWT_SECRET: ${JWT_SECRET:-change-this-in-production-to-64-hex-chars}
+      ROOM_TOKEN_SECRET: ${ROOM_TOKEN_SECRET:-change-this-room-secret-in-production}
+      MESSAGE_ENCRYPTION_KEY: ${MESSAGE_ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+      DB_PATH: /app/server/data/cadence.db
+      UPLOAD_DIR: /app/server/uploads
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cadence}
+      MYSQL_USER: ${MYSQL_USER:-cadence_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-cadence_pass_change_me}
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/app
+      - cadence_server_data:/app/server/data
+      - cadence_uploads:/app/server/uploads
+    command: ["sh", "-c", "npm --prefix server install --omit=dev && npm --prefix server run start"]
+
+volumes:
+  cadence_mysql_data:
+  cadence_server_data:
+  cadence_uploads:

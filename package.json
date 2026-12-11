@@ -1,0 +1,20 @@
+{
+  "name": "cadence-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cadence — Encrypted Spatial Video & Collaboration Studio with 1080p WebRTC, interactive whiteboard, AES-256-GCM chat, and verified file sharing.",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "setup:secrets": "node deploy/setup-secrets.mjs",
+    "dev": "node -e \"const { spawn } = require('node:child_process'); const opts = { stdio: 'inherit', shell: true }; const s = spawn('npm', ['--prefix', 'server', 'run', 'dev'], opts); const c = spawn('npm', ['--prefix', 'client', 'run', 'dev'], opts); const end = () => { s.kill(); c.kill(); process.exit(); }; process.on('SIGINT', end); process.on('SIGTERM', end);\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "test": "npm run test:server",
+    "test:server": "npm --prefix server test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
